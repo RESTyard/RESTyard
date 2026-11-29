@@ -3,11 +3,6 @@ name: RESTyard.Client Build
 on:
   push:
     branches: [ "main" ]
-    paths:
-      - 'Source/*'
-      - 'Source/RESTyard.Client*/**'
-      - 'Source/RESTyard.Integration.Test/**'
-      - '.github/workflows/restyard-client.yml'
   pull_request:
     branches: [ "develop" ]
     paths:

@@ -3,10 +3,6 @@ name: RESTyard.Generator Build
 on:
   push:
     branches: [ "main" ]
-    paths:
-      - 'Source/*'
-      - 'Source/RESTyard.ContractFirst/**'
-      - '.github/workflows/restyard-generator.yml'
   pull_request:
     branches: [ "develop" ]
     paths:
