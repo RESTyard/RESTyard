@@ -63,6 +63,14 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LegacyV6Packages", "RESTyar
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LegacyV5Packages", "RESTyard.ContractFirst\LegacyV5Packages\LegacyV5Packages.csproj", "{C2AB150E-3ED0-430A-8524-064EF0F259C7}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{D89D3D78-DAE4-4CB5-B682-57711BD935B8}"
+	ProjectSection(SolutionItems) = preProject
+		..\.github\workflows\restyard-aspnetcore.yml = ..\.github\workflows\restyard-aspnetcore.yml
+		..\.github\workflows\restyard-client.yml = ..\.github\workflows\restyard-client.yml
+		..\.github\workflows\restyard-client-extensions.yml = ..\.github\workflows\restyard-client-extensions.yml
+		..\.github\workflows\restyard-generator.yml = ..\.github\workflows\restyard-generator.yml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
