@@ -67,7 +67,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{D89D3D78
 	ProjectSection(SolutionItems) = preProject
 		..\.github\workflows\restyard-aspnetcore.yml = ..\.github\workflows\restyard-aspnetcore.yml
 		..\.github\workflows\restyard-client.yml = ..\.github\workflows\restyard-client.yml
-		..\.github\workflows\restyard-client-extensions.yml = ..\.github\workflows\restyard-client-extensions.yml
 		..\.github\workflows\restyard-generator.yml = ..\.github\workflows\restyard-generator.yml
 	EndProjectSection
 EndProject
