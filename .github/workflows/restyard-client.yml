@@ -12,7 +12,7 @@ on:
       - 'Source/*'
       - 'Source/RESTyard.Client*/**'
       - 'Source/RESTyard.Integration.Test/**'
-      - '.github/workflows/client-ci.yml'
+      - '.github/workflows/restyard-client.yml'
   release:
     types: [ published ]
 
