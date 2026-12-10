@@ -17,6 +17,11 @@ on:
 
 jobs:
   build:
+    if: >-
+      ${{
+        github.event_name == 'pull_request' ||
+        startsWith(github.event.release.tag_name, 'generator')
+      }}
     runs-on: ubuntu-latest
 
     steps:

@@ -31,6 +31,10 @@ public class VerifyAnalyzer : VerifyBase
     private static readonly MetadataReference CSharpSymbolsReference = MetadataReference.CreateFromFile(typeof(CSharpCompilation).Assembly.Location);
     private static readonly MetadataReference CodeAnalysisReference = MetadataReference.CreateFromFile(typeof(Compilation).Assembly.Location);
     private static readonly MetadataReference RestyardClientReference = MetadataReference.CreateFromFile(typeof(CommandExtensions).Assembly.Location);
+    private static readonly MetadataReference NewtonsoftJsonExtensionsReference = MetadataReference.CreateFromFile(typeof(RESTyard.Client.Extensions.NewtonsoftJson.NewtonsoftJsonExtensions).Assembly.Location);
+    private static readonly MetadataReference SystemTextJsonExtensionsReference = MetadataReference.CreateFromFile(typeof(RESTyard.Client.Extensions.SystemTextJson.SystemTextJsonExtensions).Assembly.Location);
+    private static readonly MetadataReference NewtonsoftJsonReference = MetadataReference.CreateFromFile(typeof(Newtonsoft.Json.Formatting).Assembly.Location);
+    private static readonly MetadataReference SystemTextJsonReference = MetadataReference.CreateFromFile(typeof(System.Text.Json.JsonWriterOptions).Assembly.Location);
     private static readonly MetadataReference FunicularSwitchReference = MetadataReference.CreateFromFile(typeof(Unit).Assembly.Location);
     private static readonly MetadataReference NetStandardReference = MetadataReference.CreateFromFile(Path.Combine(assemblyDirectory, "netstandard.dll"));
 
@@ -49,6 +53,7 @@ public class VerifyAnalyzer : VerifyBase
         Action<ImmutableArray<Diagnostic>> verifyDiagnostics,
         bool sourceMustBuild = true,
         bool fixedDocumentMustBuild = true,
+        bool expectCodeFix = true,
         [CallerMemberName] string callingMethod = "")
     {
         const string TestProjectName = "Test";
@@ -66,6 +71,10 @@ public class VerifyAnalyzer : VerifyBase
             .AddMetadataReference(projectId, RestyardClientReference)
             .AddMetadataReference(projectId, FunicularSwitchReference)
             .AddMetadataReference(projectId, NetStandardReference)
+            .AddMetadataReference(projectId, NewtonsoftJsonExtensionsReference)
+            .AddMetadataReference(projectId, SystemTextJsonExtensionsReference)
+            .AddMetadataReference(projectId, NewtonsoftJsonReference)
+            .AddMetadataReference(projectId, SystemTextJsonReference)
             .WithProjectCompilationOptions(projectId, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary))
             .AddDocument(documentId, "File.cs", SourceText.From(source));
 
@@ -91,6 +100,12 @@ public class VerifyAnalyzer : VerifyBase
             var actions = new List<CodeAction>();
             var codeFixContext = new CodeFixContext(document, diagnostic, (action, _) => actions.Add(action), CancellationToken.None);
             await codeFixProvider.RegisterCodeFixesAsync(codeFixContext);
+            if (!expectCodeFix)
+            {
+                actions.Should().BeEmpty();
+                continue;
+            }
+
             actions.Should().NotBeEmpty();
             var updatedDocument = await ApplyFix(document, actions[0]);
             if (fixedDocumentMustBuild)
