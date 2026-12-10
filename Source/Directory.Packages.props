@@ -13,7 +13,7 @@
     </VersionSuffixLocal>
     <!-- Bump a component's base version deliberately when preparing its next release. -->
     <RESTyardAspNetCoreVersion>8.0.0$(VersionSuffixLocal)</RESTyardAspNetCoreVersion>
-    <RESTyardClientVersion>5.0.0$(VersionSuffixLocal)</RESTyardClientVersion>
+    <RESTyardClientVersion>5.0.1$(VersionSuffixLocal)</RESTyardClientVersion>
     <RESTyardGeneratorVersion>0.14.0$(VersionSuffixLocal)</RESTyardGeneratorVersion>
   </PropertyGroup>
   <ItemGroup>
