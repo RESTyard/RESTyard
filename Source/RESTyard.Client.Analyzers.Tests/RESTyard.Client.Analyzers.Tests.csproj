@@ -20,5 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\RESTyard.Client.Analyzers\RESTyard.Client.Analyzers.csproj" />
     <ProjectReference Include="..\RESTyard.Client\RESTyard.Client.csproj" />
+    <ProjectReference Include="..\RESTyard.Client.Extensions\NewtonsoftJson\NewtonsoftJson.csproj" />
+    <ProjectReference Include="..\RESTyard.Client.Extensions\SystemTextJson\SystemTextJson.csproj" />
   </ItemGroup>
 </Project>

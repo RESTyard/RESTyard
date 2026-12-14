@@ -1,0 +1,9 @@
+using RESTyard.Client.Builder;
+using static RESTyard.Client.Extensions.SystemTextJson.SystemTextJsonExtensions;
+using SystemTextJsonExtensions = RESTyard.Client.Extensions.SystemTextJson.SystemTextJsonExtensions;
+
+public class Test
+{
+    public IHypermediaResolverBuilder Configure(IHypermediaResolverBuilder builder)
+        => builder?.WithSystemTextJsonObjectParameterSerializer();
+}

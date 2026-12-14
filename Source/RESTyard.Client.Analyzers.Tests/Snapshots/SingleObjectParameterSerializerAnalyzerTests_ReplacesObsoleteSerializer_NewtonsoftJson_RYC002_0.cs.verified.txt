@@ -1,0 +1,8 @@
+using RESTyard.Client.Builder;
+using RESTyard.Client.Extensions.NewtonsoftJson;
+
+public class Test
+{
+    public IHypermediaResolverBuilder Configure(IHypermediaResolverBuilder builder)
+        => builder.WithNewtonsoftJsonObjectParameterSerializer();
+}
