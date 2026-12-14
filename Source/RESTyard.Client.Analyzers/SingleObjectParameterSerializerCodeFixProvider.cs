@@ -41,7 +41,7 @@ public class SingleObjectParameterSerializerCodeFixProvider : CodeFixProvider
         if (method.Name == "WithSingleSystemTextJsonObjectParameterSerializer"
             && invocation.ArgumentList.Arguments.Any(argument =>
                 !argument.Expression.IsKind(SyntaxKind.DefaultLiteralExpression)
-                && semanticModel.GetTypeInfo(argument.Expression, context.CancellationToken).Type?.ToDisplayString()
+                && semanticModel.GetTypeInfo(argument.Expression, context.CancellationToken).ConvertedType?.ToDisplayString()
                     == "System.Text.Json.JsonWriterOptions"))
         {
             return;

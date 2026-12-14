@@ -153,4 +153,32 @@ public class SingleObjectParameterSerializerAnalyzerTests : VerifyAnalyzer
             diagnostics => diagnostics.Should().ContainSingle().Which.Id.Should().Be(SingleObjectParameterSerializerAnalyzer.DiagnosticId),
             expectCodeFix: false);
     }
+
+    [Fact]
+    public async Task DoesNotOfferReplacementForImplicitlyConvertedWriterOptions()
+    {
+        var code = """
+            using System.Text.Json;
+            using RESTyard.Client.Builder;
+            using RESTyard.Client.Extensions.SystemTextJson;
+
+            public readonly struct CustomOptions
+            {
+                public static implicit operator JsonWriterOptions(CustomOptions options) => default;
+            }
+
+            public class Test
+            {
+                public IHypermediaResolverBuilder Configure(IHypermediaResolverBuilder builder, CustomOptions options)
+                    => builder.WithSingleSystemTextJsonObjectParameterSerializer(options);
+            }
+            """;
+
+        await Verify(
+            code,
+            new SingleObjectParameterSerializerAnalyzer(),
+            new SingleObjectParameterSerializerCodeFixProvider(),
+            diagnostics => diagnostics.Should().ContainSingle().Which.Id.Should().Be(SingleObjectParameterSerializerAnalyzer.DiagnosticId),
+            expectCodeFix: false);
+    }
 }
